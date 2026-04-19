@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA Cheat Codes — Complete Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --fg: #e8e8e8;
+            --muted: #5a5a5a;
+            --accent: #00ff41;
+            --accent2: #ff6b00;
+            --card: rgba(12, 12, 12, 0.88);
+            --border: rgba(0, 255, 65, 0.12);
+            --glow: rgba(0, 255, 65, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: url('https://z-cdn-media.chatglm.cn/files/4a4e9c17-f621-46ca-a356-1eaac9c74065.jpg?auth_key=1876585132-3720bdb5df5642ceb9c2d4d15d0ed160-0-5e9b4c56d1b1a2f58f67e291ce37c830') center/cover no-repeat;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(
+                180deg,
+                rgba(0,0,0,0.32) 0%,
+                rgba(0,8,0,0.38) 30%,
+                rgba(0,5,0,0.42) 60%,
+                rgba(0,0,0,0.48) 100%
+            );
+        }
+
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 255, 65, 0.015) 2px,
+                rgba(0, 255, 65, 0.015) 4px
+            );
+            animation: scanMove 8s linear infinite;
+        }
+
+        @keyframes scanMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(4px); }
+        }
+
+        .noise {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+        }
+
+        .title-main {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            text-shadow:
+                0 0 20px var(--glow),
+                0 0 60px rgba(0,255,65,0.15);
+            line-height: 1.1;
+        }
+
+        .title-sub {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 300;
+            font-size: clamp(0.9rem, 2vw, 1.3rem);
+            letter-spacing: 0.4em;
+            color: rgba(255,255,255,0.55);
+            text-transform: uppercase;
+        }
+
+        .stat-box {
+            background: rgba(0,0,0,0.55);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            border-color: rgba(0,255,65,0.35);
+            background: rgba(0,0,0,0.65);
+            transform: translateY(-2px);
+        }
+
+        .stat-num {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        .game-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 8px 4px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0,255,65,0.2) transparent;
+        }
+
+        .game-tabs::-webkit-scrollbar { height: 4px; }
+        .game-tabs::-webkit-scrollbar-track { background: transparent; }
+        .game-tabs::-webkit-scrollbar-thumb { background: rgba(0,255,65,0.2); border-radius: 4px; }
+
+        .game-tab {
+            flex-shrink: 0;
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(0,0,0,0.5);
+            color: rgba(255,255,255,0.65);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+            user-select: none;
+            backdrop-filter: blur(8px);
+        }
+
+        .game-tab:hover {
+            border-color: rgba(0,255,65,0.3);
+            color: rgba(255,255,255,0.9);
+            background: rgba(0,0,0,0.6);
+        }
+
+        .game-tab.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(0,0,0,0.65);
+            box-shadow: 0 0 20px rgba(0,255,65,0.12), inset 0 0 20px rgba(0,255,65,0.05);
+        }
+
+        .game-tab .year {
+            font-size: 0.7rem;
+            opacity: 0.5;
+            margin-left: 4px;
+        }
+
+        .filter-chip {
+            padding: 6px 16px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.45);
+            color: rgba(255,255,255,0.55);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+            backdrop-filter: blur(8px);
+        }
+
+        .filter-chip:hover { color: rgba(255,255,255,0.8); border-color: rgba(255,255,255,0.2); }
+
+        .filter-chip.active {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: rgba(0,0,0,0.55);
+        }
+
+        .search-box { position: relative; }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px 12px 48px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(0,0,0,0.5);
+            color: var(--fg);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            outline: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box input::placeholder { color: rgba(255,255,255,0.25); }
+
+        .search-box input:focus {
+            border-color: rgba(0,255,65,0.45);
+            background: rgba(0,0,0,0.6);
+            box-shadow: 0 0 30px rgba(0,255,65,0.1);
+        }
+
+        .search-box .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.35);
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .search-box input:focus ~ .search-icon { color: var(--accent); }
+
+        .cheat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 16px;
+        }
+
+        @media (max-width: 420px) {
+            .cheat-grid { grid-template-columns: 1fr; }
+        }
+
+        .cheat-card {
+            background: rgba(8, 8, 8, 0.82);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(16px);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cheat-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cheat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .cheat-card:hover {
+            border-color: rgba(0,255,65,0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 40px rgba(0,255,65,0.08), 0 0 0 1px rgba(0,255,65,0.1);
+        }
+
+        .cheat-card:hover::before { opacity: 1; }
+
+        .card-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .cat-weapons { background: rgba(255,80,80,0.12); color: #ff5050; border: 1px solid rgba(255,80,80,0.2); }
+        .cat-health { background: rgba(0,255,65,0.1); color: var(--accent); border: 1px solid rgba(0,255,65,0.2); }
+        .cat-vehicles { background: rgba(0,170,255,0.1); color: #00aaff; border: 1px solid rgba(0,170,255,0.2); }
+        .cat-wanted { background: rgba(255,200,0,0.1); color: #ffc800; border: 1px solid rgba(255,200,0,0.2); }
+        .cat-weather { background: rgba(180,120,255,0.1); color: #b478ff; border: 1px solid rgba(180,120,255,0.2); }
+        .cat-player { background: rgba(255,120,200,0.1); color: #ff78c8; border: 1px solid rgba(255,120,200,0.2); }
+        .cat-world { background: rgba(255,160,60,0.1); color: #ffa03c; border: 1px solid rgba(255,160,60,0.2); }
+        .cat-misc { background: rgba(200,200,200,0.08); color: #bbb; border: 1px solid rgba(200,200,200,0.15); }
+
+        .cheat-code {
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #fff;
+            background: rgba(0,255,65,0.06);
+            border: 1px solid rgba(0,255,65,0.12);
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin: 12px 0;
+            word-break: break-all;
+            letter-spacing: 0.05em;
+            line-height: 1.5;
+        }
+
+        .cheat-desc {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.65);
+            font-weight: 500;
+        }
+
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: 1px solid rgba(0,255,65,0.2);
+            background: rgba(0,255,65,0.06);
+            color: var(--accent);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .copy-btn:hover {
+            background: rgba(0,255,65,0.15);
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(0,255,65,0.15);
+        }
+
+        .copy-btn.copied {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+        }
+
+        .input-method {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,107,0,0.2);
+            color: var(--accent2);
+            font-size: 0.82rem;
+            font-weight: 600;
+            backdrop-filter: blur(8px);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            padding: 14px 28px;
+            border-radius: 12px;
+            background: rgba(0,0,0,0.85);
+            border: 1px solid rgba(0,255,65,0.3);
+            color: var(--accent);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            backdrop-filter: blur(20px);
+            z-index: 9999;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: rgba(0,0,0,0.6);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .scroll-top.show { opacity: 1; transform: translateY(0); }
+        .scroll-top:hover { border-color: var(--accent); box-shadow: 0 0 20px rgba(0,255,65,0.15); }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--muted);
+        }
+
+        .empty-state i { font-size: 3rem; margin-bottom: 16px; opacity: 0.3; }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 8px 0;
+        }
+
+        .particle {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: var(--accent);
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 0; transform: translateY(0) scale(1); }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.1; }
+            100% { opacity: 0; transform: translateY(-100vh) scale(0.3); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { text-shadow: 0 0 20px var(--glow), 0 0 60px rgba(0,255,65,0.15); }
+            50% { text-shadow: 0 0 30px var(--glow), 0 0 80px rgba(0,255,65,0.25), 0 0 120px rgba(0,255,65,0.08); }
+        }
+
+        .title-main { animation: pulseGlow 4s ease-in-out infinite; }
+
+        footer {
+            border-top: 1px solid var(--border);
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .count-up { display: inline-block; }
+
+        .game-info-panel {
+            background: rgba(0,0,0,0.55);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        .game-info-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .stat-box { padding: 8px 12px; }
+            .stat-num { font-size: 1.2rem; }
+            .cheat-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-layer"></div>
+    <div class="bg-overlay"></div>
+    <div class="scanlines"></div>
+    <div class="noise"></div>
+
+    <div id="particles"></div>
+
+    <div class="content-wrapper">
+
+        <header class="pt-12 pb-8 px-4 text-center">
+            <div class="title-sub mb-3">The Complete Collection</div>
+            <h1 class="title-main mb-4">GTA Vault</h1>
+            <p class="text-white/40 text-sm tracking-widest uppercase font-light max-w-xl mx-auto">
+               
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-3 mt-8 max-w-2xl mx-auto">
+                <div class="stat-box">
+                    <div class="stat-num count-up" data-target="10">0</div>
+                    <div class="stat-label">Games</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num count-up" data-target="0" id="totalCheatsStat">0</div>
+                    <div class="stat-label">Cheat Codes</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">8</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">2001–13</div>
+                    <div class="stat-label">Era</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 pb-20">
+
+            <section class="mb-6" aria-label="Game selection">
+                <div class="game-tabs" id="gameTabs" role="tablist"></div>
+            </section>
+
+            <section class="mb-6" id="gameInfoSection">
+                <div class="game-info-panel" id="gameInfoPanel"></div>
+            </section>
+
+            <section class="mb-6 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+                <div class="search-box flex-1 w-full sm:w-auto">
+                    <input type="text" id="searchInput" placeholder="Search cheats by code or description..." aria-label="Search cheats">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div class="flex gap-2 overflow-x-auto pb-1 w-full sm:w-auto" id="filterChips" role="group" aria-label="Category filter"></div>
+            </section>
+
+            <div class="flex items-center justify-between mb-4 px-1">
+                <span class="text-sm text-white/40 font-medium" id="resultCount"></span>
+                <span class="text-xs text-white/20">Click code to copy</span>
+            </div>
+
+            <div class="cheat-grid" id="cheatGrid"></div>
+
+            <div class="empty-state" id="emptyState" style="display:none;">
+                <i class="fas fa-ghost"></i>
+                <p class="text-lg font-semibold mb-1">No cheats found</p>
+                <p class="text-sm">Try a different search term or category</p>
+            </div>
+
+        </main>
+
+        <footer class="py-8 px-4 text-center">
+            <div class="max-w-3xl mx-auto">
+                <div class="title-sub text-xs mb-3" style="font-size:0.65rem;">Disclaimer</div>
+                <p class="text-white/30 text-xs leading-relaxed mb-4">
+                    Cheat codes are provided for educational and entertainment purposes. Using cheats may disable achievements/trophies and affect game save files. Some cheats may not work on all platform versions. Rockstar Games and Grand Theft Auto are trademarks of Take-Two Interactive Software, Inc.
+                </p>
+                <div class="divider mb-4"></div>
+                <p class="text-white/20 text-xs tracking-widest uppercase">GTA Cheat Codes Database &copy; 2025</p>
+            </div>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle mr-2"></i>
+        <span id="toastMsg">Copied!</span>
+    </div>
+
+    <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        const games = [
+            {
+                id: 'gta3',
+                name: 'GTA III',
+                year: 2001,
+                platform: 'PC / PS2 / Xbox',
+                inputMethod: 'Type the cheat code during gameplay',
+                inputIcon: 'fa-keyboard',
+                cheats: [
+                    { code: 'GUNSGUNSGUNS', desc: 'All Weapons', cat: 'weapons' },
+                    { code: 'IFIWEREARICHMAN', desc: '$250,000 Cash', cat: 'health' },
+                    { code: 'MOREPOLICEPLEASE', desc: 'Raise Wanted Level by 2 Stars', cat: 'wanted' },
+                    { code: 'NOPOLICEPLEASE', desc: 'Remove Wanted Level', cat: 'wanted' },
+                    { code: 'GIVEUSATANK', desc: 'Spawn Rhino Tank', cat: 'vehicles' },
+                    { code: 'BANGBANGBANG', desc: 'Explode All Nearby Cars', cat: 'world' },
+                    { code: 'ILIKEDRESSINGUP', desc: 'Change Player Outfit', cat: 'player' },
+                    { code: 'SKINCANCERFORME', desc: 'Sunny Weather', cat: 'weather' },
+                    { code: 'LOVELYBEAUTIFULPIC', desc: 'Clear Weather', cat: 'weather' },
+                    { code: 'PEASOUP', desc: 'Foggy Weather', cat: 'weather' },
+                    { code: 'ANICESETOFWHEELS', desc: 'Better Cars on Streets', cat: 'vehicles' },
+                    { code: 'CHITTYCHITTYBB', desc: 'Cars Can Fly', cat: 'vehicles' },
+                    { code: 'CORNERSLIKEMAD', desc: 'Crazy Car Handling', cat: 'vehicles' },
+                    { code: 'NOBODYLIKESME', desc: 'Pedestrians Attack You', cat: 'world' },
+                    { code: 'ITSGALLUS', desc: 'Pedestrians Riot', cat: 'world' },
+                    { code: 'IDSPROTACS', desc: 'Invisible Cars', cat: 'world' },
+                    { code: 'RUMBLEINJUNGLE', desc: 'Green Screen Tint', cat: 'misc' },
+                    { code: 'LIFEISPASSINGMEBY', desc: 'Fast Forward Time', cat: 'world' },
+                    { code: 'ABITOFAGIT', desc: 'Slow Down Time', cat: 'world' },
+                    { code: 'NASTYLIMBCHEAT', desc: 'Pedestrians Lose Limbs on Hit', cat: 'world' },
+                ]
+            },
+            {
+                id: 'vc',
+                name: 'GTA: Vice City',
+                year: 2002,
+                platform: 'PC / PS2 / Xbox',
+                inputMethod: 'Type the cheat code during gameplay',
+                inputIcon: 'fa-keyboard',
+                cheats: [
+                    { code: 'THUGSTOOLS', desc: 'Weapon Set 1 (Basic)', cat: 'weapons' },
+                    { code: 'PROFESSIONALTOOLS', desc: 'Weapon Set 2 (Professional)', cat: 'weapons' },
+                    { code: 'NUTTERTOOLS', desc: 'Weapon Set 3 (Heavy)', cat: 'weapons' },
+                    { code: 'ASPIRINE', desc: 'Full Health', cat: 'health' },
+                    { code: 'PRECIOUSPROTECTION', desc: 'Full Armor', cat: 'health' },
+                    { code: 'PANZER', desc: 'Spawn Rhino Tank', cat: 'vehicles' },
+                    { code: 'RUBBERBAND', desc: 'Spawn Sports Car', cat: 'vehicles' },
+                    { code: 'GETTHEREQUICKLY', desc: 'Spawn Bloodring Banger', cat: 'vehicles' },
+                    { code: 'GETTHEREFAST', desc: 'Spawn Sabre Turbo', cat: 'vehicles' },
+                    { code: 'TRAVELINSTYLE', desc: 'Spawn Stretch Limo', cat: 'vehicles' },
+                    { code: 'THELASTRIDE', desc: 'Spawn Romero Hearse', cat: 'vehicles' },
+                    { code: 'ROCKANDROLLMAN', desc: 'Spawn Love Fist Limo', cat: 'vehicles' },
+                    { code: 'COMEFLYWITHME', desc: 'Cars Can Fly', cat: 'vehicles' },
+                    { code: 'SEAWAYS', desc: 'Cars Float on Water', cat: 'vehicles' },
+                    { code: 'AIRSHIP', desc: 'Faster Boats', cat: 'vehicles' },
+                    { code: 'LEAVEMEALONE', desc: 'Remove Wanted Level', cat: 'wanted' },
+                    { code: 'BIGBANG', desc: 'Explode Nearby Cars', cat: 'world' },
+                    { code: 'WHEELSONLYPLEASE', desc: 'Invisible Cars', cat: 'world' },
+                    { code: 'GHOSTTOWN', desc: 'Reduced Traffic', cat: 'world' },
+                    { code: 'GREENLIGHT', desc: 'All Traffic Lights Green', cat: 'world' },
+                    { code: 'MIAMITRAFFIC', desc: 'Crazy AI Drivers', cat: 'world' },
+                    { code: 'CHICKSWITHGUNS', desc: 'Women Carry Weapons', cat: 'world' },
+                    { code: 'AHARIBALDYMAN', desc: 'Random Pedestrian Outfits', cat: 'player' },
+                    { code: 'DEEPFRIEDMARSBARS', desc: 'Fat Player Model', cat: 'player' },
+                    { code: 'PROGRAMMER', desc: 'Skinny Player Model', cat: 'player' },
+                    { code: 'CERTAINDEATH', desc: 'Commit Suicide', cat: 'player' },
+                    { code: 'FANNYMAGNET', desc: 'Attract Women', cat: 'player' },
+                    { code: 'ONEARMEDBANDIT', desc: 'Play as Lance Vance', cat: 'player' },
+                    { code: 'CHEATSHAVEBEENCRACKED', desc: 'Play as Ricardo Diaz', cat: 'player' },
+                    { code: 'IDONTHAVETHEMONEYSONNY', desc: 'Play as Sonny Forelli', cat: 'player' },
+                    { code: 'FOXYLITTLETHING', desc: 'Play as Mercedes', cat: 'player' },
+                    { code: 'LOOKLIKELANCE', desc: 'Play as Lance (Alt)', cat: 'player' },
+                    { code: 'MYSONISALAWYER', desc: 'Play as Ken Rosenberg', cat: 'player' },
+                    { code: 'ILOOKLIKEANNA', desc: 'Play as Candy Suxxx', cat: 'player' },
+                    { code: 'APLEASANTDAY', desc: 'Sunny Weather', cat: 'weather' },
+                    { code: 'ALOVELYDAY', desc: 'Bright & Sunny Weather', cat: 'weather' },
+                    { code: 'ABITDRIEG', desc: 'Cloudy Weather', cat: 'weather' },
+                    { code: 'CATSANDDOGS', desc: 'Rainy Weather', cat: 'weather' },
+                    { code: 'CANTSEEATHING', desc: 'Foggy Weather', cat: 'weather' },
+                    { code: 'WEATHERCHANGE', desc: 'Random Weather', cat: 'weather' },
+                ]
+            },
+            {
+                id: 'sa',
+                name: 'GTA: San Andreas',
+                year: 2004,
+                platform: 'PC / PS2 / Xbox',
+                inputMethod: 'Type the cheat code during gameplay',
+                inputIcon: 'fa-keyboard',
+                cheats: [
+                    { code: 'LXGIWYL', desc: 'Weapon Set 1 (Basic)', cat: 'weapons' },
+                    { code: 'PROFESSIONALSKIT', desc: 'Weapon Set 2 (Professional)', cat: 'weapons' },
+                    { code: 'UZUMYMW', desc: 'Weapon Set 3 (Heavy)', cat: 'weapons' },
+                    { code: 'HESOYAM', desc: 'Health, Armor & $250K', cat: 'health' },
+                    { code: 'BAGUVIX', desc: 'Semi-Infinite Health', cat: 'health' },
+                    { code: 'CVWKXAM', desc: 'Infinite Oxygen (Underwater)', cat: 'health' },
+                    { code: 'JQNTDMH', desc: 'Hitman Level for All Weapons', cat: 'weapons' },
+                    { code: 'AIYPWZQP', desc: 'Get Parachute', cat: 'weapons' },
+                    { code: 'YECGAA', desc: 'Spawn Jetpack', cat: 'vehicles' },
+                    { code: 'ROCKETMAN', desc: 'Get Jetpack (Alt)', cat: 'vehicles' },
+                    { code: 'OHDUDE', desc: 'Spawn Hydra (Fighter Jet)', cat: 'vehicles' },
+                    { code: 'JUMPJET', desc: 'Spawn Hunter (Helicopter)', cat: 'vehicles' },
+                    { code: 'KGGGDKP', desc: 'Spawn Vortex (Hovercraft)', cat: 'vehicles' },
+                    { code: 'RCJZDU', desc: 'Spawn Hotring Racer 1', cat: 'vehicles' },
+                    { code: 'AMOMHRER', desc: 'Spawn Hotring Racer 2', cat: 'vehicles' },
+                    { code: 'VPJTQWV', desc: 'Spawn Racecar', cat: 'vehicles' },
+                    { code: 'PDNEJOH', desc: 'Spawn Stretch Limo', cat: 'vehicles' },
+                    { code: 'AGBDLCID', desc: 'Spawn Monster Truck', cat: 'vehicles' },
+                    { code: 'RZHSUEW', desc: 'Spawn Caddy (Golf Cart)', cat: 'vehicles' },
+                    { code: 'UBHYZHQ', desc: 'Spawn Trashmaster', cat: 'vehicles' },
+                    { code: 'AQTBCODX', desc: 'Spawn Romero Hearse', cat: 'vehicles' },
+                    { code: 'COXEFGU', desc: 'All Cars Have Nitro Boost', cat: 'vehicles' },
+                    { code: 'BSXSGGC', desc: 'Cars Float Away When Hit', cat: 'vehicles' },
+                    { code: 'PGGOMOY', desc: 'Perfect Handling', cat: 'vehicles' },
+                    { code: 'XICWMD', desc: 'Invisible Cars', cat: 'world' },
+                    { code: 'AEZAKMI', desc: 'Never Wanted (Permanent)', cat: 'wanted' },
+                    { code: 'BRINGITON', desc: '6-Star Wanted Level', cat: 'wanted' },
+                    { code: 'ASNAEB', desc: 'Clear Wanted Level', cat: 'wanted' },
+                    { code: 'OSRBLHH', desc: 'Add 2 Wanted Stars', cat: 'wanted' },
+                    { code: 'BAGOWPG', desc: 'Bounty on Your Head', cat: 'wanted' },
+                    { code: 'WORSHIPME', desc: 'Max Respect', cat: 'player' },
+                    { code: 'HELLOLADIES', desc: 'Max Sex Appeal', cat: 'player' },
+                    { code: 'VKYPQCF', desc: 'Max Stamina', cat: 'player' },
+                    { code: 'KVGYZQK', desc: 'Max Muscle', cat: 'player' },
+                    { code: 'BOOSTME', desc: 'Max Driving Skill', cat: 'player' },
+                    { code: 'OUIQDMW', desc: 'Max Flying Skill', cat: 'player' },
+                    { code: 'PPPCPWPT', desc: 'Max Bike Skill', cat: 'player' },
+                    { code: 'BTCDBQR', desc: '+1000 Respect', cat: 'player' },
+                    { code: 'ZSOXFSQ', desc: 'Recruit Anyone (Pistol)', cat: 'player' },
+                    { code: 'BGKGTJH', desc: 'Recruit Anyone (RPG)', cat: 'player' },
+                    { code: 'SJMAHPE', desc: 'Recruit Anyone (Country Rifle)', cat: 'player' },
+                    { code: 'LJSPQK', desc: 'Gang Members Everywhere', cat: 'world' },
+                    { code: 'STATEOFEMERGENCY', desc: 'Riot Mode', cat: 'world' },
+                    { code: 'BLUESUEDESHOES', desc: 'Pedestrians Are Elvis', cat: 'world' },
+                    { code: 'XJVSNAJ', desc: 'Always Midnight', cat: 'world' },
+                    { code: 'OFVIAC', desc: 'Sunny Weather', cat: 'weather' },
+                    { code: 'ALNSFMZO', desc: 'Overcast Weather', cat: 'weather' },
+                    { code: 'AUIFRVQS', desc: 'Rainy Weather', cat: 'weather' },
+                    { code: 'CFVFGMJ', desc: 'Foggy Weather', cat: 'weather' },
+                    { code: 'CWJXUOC', desc: 'Sandstorm Weather', cat: 'weather' },
+                    { code: 'YOMANZ', desc: 'Beach Party Theme', cat: 'misc' },
+                    { code: 'PRIEBJ', desc: 'Funhouse Theme', cat: 'misc' },
+                    { code: 'MROEMZH', desc: 'Rural Countryside Theme', cat: 'misc' },
+                    { code: 'SZCMAWO', desc: 'Countryside Theme (Alt)', cat: 'misc' },
+                ]
+            },
+            {
+                id: 'lcs',
+                name: 'GTA: Liberty City Stories',
+                year: 2005,
+                platform: 'PSP / PS2',
+                inputMethod: 'Enter button combos during gameplay',
+                inputIcon: 'fa-gamepad',
+                cheats: [
+                    { code: 'L, L, Left, L, L, Right, X, Down, Up, Square', desc: 'Full Health', cat: 'health' },
+                    { code: 'L, L, Left, L, L, Right, X, Down, Up, Triangle', desc: 'Full Armor', cat: 'health' },
+                    { code: 'L, L, Left, L, L, Right, Up, Down, Square', desc: '$250,000 Cash', cat: 'health' },
+                    { code: 'Up, X, Up, X, Up, X, Up, X, Up', desc: 'All Weapons', cat: 'weapons' },
+                    { code: 'L, R, L, R, Up, Down, L, R', desc: 'Raise Wanted Level', cat: 'wanted' },
+                    { code: 'L, R, L, R, Down, Up, L, R', desc: 'Lower Wanted Level', cat: 'wanted' },
+                    { code: 'L, L, Left, L, L, Right, Triangle, Circle, X, Square', desc: 'Spawn Rhino Tank', cat: 'vehicles' },
+                    { code: 'Up, Down, Left, Right, Up, Down, Left, Right, Circle', desc: 'Clear Weather', cat: 'weather' },
+                    { code: 'Up, Down, Left, Right, Up, Down, Left, Right, X', desc: 'Foggy Weather', cat: 'weather' },
+                    { code: 'Up, Down, Left, Right, Up, Down, Left, Right, Triangle', desc: 'Overcast Weather', cat: 'weather' },
+                    { code: 'Up, Down, Left, Right, Up, Down, Left, Right, Square', desc: 'Rainy Weather', cat: 'weather' },
+                    { code: 'L, R, L, R, Up, Square, Triangle, Circle, X', desc: 'No Traffic', cat: 'world' },
+                    { code: 'L, L, Left, R, R, Right, Square, Triangle, Circle', desc: 'Pedestrians Riot', cat: 'world' },
+                ]
+            },
+            {
+                id: 'vcs',
+                name: 'GTA: Vice City Stories',
+                year: 2006,
+                platform: 'PSP / PS2',
+                inputMethod: 'Enter button combos during gameplay',
+                inputIcon: 'fa-gamepad',
+                cheats: [
+                    { code: 'Up, Up, Up, Circle, Circle, X', desc: 'Full Health', cat: 'health' },
+                    { code: 'Up, Right, Down, Left, Up, Right, Down, Left, Right', desc: 'Full Armor', cat: 'health' },
+                    { code: 'Left, Right, X, Up, Down, Left, Right, X', desc: '$250,000 Cash', cat: 'health' },
+                    { code: 'Up, Down, Left, Right, Square, Square, Triangle, X', desc: 'Weapon Set 1', cat: 'weapons' },
+                    { code: 'Up, Down, Left, Right, Square, Triangle, X, Circle', desc: 'Weapon Set 2', cat: 'weapons' },
+                    { code: 'Up, Down, Left, Right, Square, X, Circle, Triangle', desc: 'Weapon Set 3', cat: 'weapons' },
+                    { code: 'Left, Left, Right, Right, Up, Down, Left, Right', desc: 'Raise Wanted Level', cat: 'wanted' },
+                    { code: 'Left, Left, Right, Right, Up, Down, Left, Left', desc: 'Lower Wanted Level', cat: 'wanted' },
+                    { code: 'L, L, Left, R, R, Right, Triangle, Circle, Square', desc: 'Spawn Rhino Tank', cat: 'vehicles' },
+                    { code: 'Up, Up, Right, Right, Left, Left, Down, Down', desc: 'Cars Float on Water', cat: 'vehicles' },
+                    { code: 'L, R, L, R, Square, Circle, Triangle, X', desc: 'Spawn Racecar', cat: 'vehicles' },
+                    { code: 'Up, Down, Left, Right, Up, Down, Left, Right, Circle', desc: 'Sunny Weather', cat: 'weather' },
+                    { code: 'Up, Down, Left, Right, Up, Down, Left, Right, X', desc: 'Foggy Weather', cat: 'weather' },
+                    { code: 'Up, Down, Left, Right, Up, Down, Left, Right, Triangle', desc: 'Rainy Weather', cat: 'weather' },
+                    { code: 'L, L, Left, R, R, Right, Square, Triangle, X', desc: 'Pedestrians Riot', cat: 'world' },
+                    { code: 'L, R, L, R, Up, Down, Square, Circle', desc: 'Fast Time', cat: 'world' },
+                ]
+            },
+            {
+                id: 'gta4',
+                name: 'GTA IV',
+                year: 2008,
+                platform: 'PC / PS3 / Xbox 360',
+                inputMethod: 'Dial phone numbers via in-game cellphone',
+                inputIcon: 'fa-mobile-screen',
+                cheats: [
+                    { code: '486-555-0100', desc: 'Health, Armor & Ammo', cat: 'health' },
+                    { code: '486-555-0150', desc: 'Advanced Weapons', cat: 'weapons' },
+                    { code: '267-555-0100', desc: 'Remove Wanted Level', cat: 'wanted' },
+                    { code: '267-555-0150', desc: 'Add Wanted Stars', cat: 'wanted' },
+                    { code: '359-555-0100', desc: 'Spawn Annihilator Helicopter', cat: 'vehicles' },
+                    { code: '227-555-0100', desc: 'Spawn FIB Buffalo', cat: 'vehicles' },
+                    { code: '938-555-0100', desc: 'Spawn Jetmax Boat', cat: 'vehicles' },
+                    { code: '227-555-0142', desc: 'Spawn Turismo', cat: 'vehicles' },
+                    { code: '227-555-0168', desc: 'Spawn Cognoscenti', cat: 'vehicles' },
+                    { code: '227-555-0175', desc: 'Spawn SuperGT', cat: 'vehicles' },
+                    { code: '227-555-0177', desc: 'Spawn Comet', cat: 'vehicles' },
+                    { code: '625-555-0100', desc: 'Spawn Sanchez', cat: 'vehicles' },
+                    { code: '625-555-0150', desc: 'Spawn NRG-900 Motorcycle', cat: 'vehicles' },
+                    { code: '227-555-0199', desc: 'Spawn NF360', cat: 'vehicles' },
+                    { code: '938-555-0150', desc: 'Spawn Police Patrol Boat', cat: 'vehicles' },
+                ]
+            },
+            {
+                id: 'tlad',
+                name: 'GTA IV: The Lost and Damned',
+                year: 2009,
+                platform: 'PC / PS3 / Xbox 360',
+                inputMethod: 'Dial phone numbers via in-game cellphone',
+                inputIcon: 'fa-mobile-screen',
+                cheats: [
+                    { code: '359-555-0100', desc: 'Spawn Slamvan', cat: 'vehicles' },
+                    { code: '826-555-0150', desc: 'Spawn Innovation Motorcycle', cat: 'vehicles' },
+                    { code: '245-555-0100', desc: 'Spawn Double T Custom Motorcycle', cat: 'vehicles' },
+                    { code: '486-555-0100', desc: 'Health, Armor & Ammo', cat: 'health' },
+                    { code: '486-555-0150', desc: 'Advanced Weapons', cat: 'weapons' },
+                    { code: '267-555-0100', desc: 'Remove Wanted Level', cat: 'wanted' },
+                    { code: '267-555-0150', desc: 'Add Wanted Stars', cat: 'wanted' },
+                ]
+            },
+            {
+                id: 'tbot',
+                name: 'GTA IV: The Ballad of Gay Tony',
+                year: 2009,
+                platform: 'PC / PS3 / Xbox 360',
+                inputMethod: 'Dial phone numbers via in-game cellphone',
+                inputIcon: 'fa-mobile-screen',
+                cheats: [
+                    { code: '276-555-0100', desc: 'Spawn Buzzard Helicopter', cat: 'vehicles' },
+                    { code: '359-555-0100', desc: 'Spawn APC (Armored Vehicle)', cat: 'vehicles' },
+                    { code: '227-555-9666', desc: 'Spawn Bullet GT', cat: 'vehicles' },
+                    { code: '938-555-0100', desc: 'Spawn Police Stinger', cat: 'vehicles' },
+                    { code: '826-555-0100', desc: 'Spawn Squalo Speedboat', cat: 'vehicles' },
+                    { code: '276-555-0195', desc: 'Spawn Gold SuperGT', cat: 'vehicles' },
+                    { code: '938-555-0150', desc: 'Spawn Parachute', cat: 'weapons' },
+                    { code: '486-555-0100', desc: 'Health, Armor & Ammo', cat: 'health' },
+                    { code: '486-555-0150', desc: 'Advanced Weapons', cat: 'weapons' },
+                    { code: '267-555-0100', desc: 'Remove Wanted Level', cat: 'wanted' },
+                    { code: '267-555-0150', desc: 'Add Wanted Stars', cat: 'wanted' },
+                ]
+            },
+            {
+                id: 'cw',
+                name: 'GTA: Chinatown Wars',
+                year: 2009,
+                platform: 'DS / PSP / iOS / Android',
+                inputMethod: 'Enter codes in the in-game notepad',
+                inputIcon: 'fa-pen',
+                cheats: [
+                    { code: 'HEALTH', desc: 'Full Health', cat: 'health' },
+                    { code: 'ARMOR', desc: 'Full Armor', cat: 'health' },
+                    { code: 'WEAPONS', desc: 'All Weapons', cat: 'weapons' },
+                    { code: 'MONEY', desc: '+$10,000 Cash', cat: 'health' },
+                    { code: 'WANTED', desc: 'Add Wanted Level', cat: 'wanted' },
+                    { code: 'NOWANTED', desc: 'Remove Wanted Level', cat: 'wanted' },
+                    { code: 'EXPLOSION', desc: 'Cause Nearby Explosion', cat: 'world' },
+                    { code: 'PARACHUTE', desc: 'Get Parachute', cat: 'weapons' },
+                    { code: 'RESPECT', desc: 'Add Respect Points', cat: 'player' },
+                    { code: 'CARSPAWN', desc: 'Spawn Random Vehicles', cat: 'vehicles' },
+                    { code: 'TURNDOWNTHEHEAT', desc: 'Clear Wanted Level (Alt)', cat: 'wanted' },
+                    { code: 'KABOOM', desc: 'Explode All Cars', cat: 'world' },
+                ]
+            },
+            {
+                id: 'gta5',
+                name: 'GTA V',
+                year: 2013,
+                platform: 'PC / PS3 / PS4 / PS5 / Xbox 360 / Xbox One / Xbox Series',
+                inputMethod: 'Type the code on PC, or use button combos on consoles',
+                inputIcon: 'fa-keyboard',
+                cheats: [
+                    { code: 'PAINKILLER', desc: 'Invincibility (5 Minutes)', cat: 'health' },
+                    { code: 'TURTLE', desc: 'Max Health & Armor', cat: 'health' },
+                    { code: 'TOOLUP', desc: 'All Weapons + Ammo', cat: 'weapons' },
+                    { code: 'MINIGUN', desc: 'Spawn Minigun', cat: 'weapons' },
+                    { code: 'HOPTO', desc: 'Get Parachute', cat: 'weapons' },
+                    { code: 'SKYDIVE', desc: 'Skyfall (Spawn in Sky)', cat: 'player' },
+                    { code: 'FLOATER', desc: 'Slow Motion (Aiming)', cat: 'player' },
+                    { code: 'SLOWMO', desc: 'Slow Motion (Entering Vehicle)', cat: 'player' },
+                    { code: 'DEADEYE', desc: 'Slow Motion (While Driving)', cat: 'player' },
+                    { code: 'MAKEITFAST', desc: 'Fast Run', cat: 'player' },
+                    { code: 'CATCHME', desc: 'Fast Swim', cat: 'player' },
+                    { code: 'POWERUP', desc: 'Recharge Special Ability', cat: 'player' },
+                    { code: 'BUZZOFF', desc: 'Lower Wanted Level', cat: 'wanted' },
+                    { code: 'FUGITIVE', desc: 'Raise Wanted Level', cat: 'wanted' },
+                    { code: 'BANDIT', desc: 'Spawn BMX Bike', cat: 'vehicles' },
+                    { code: 'COMET', desc: 'Spawn Comet Sports Car', cat: 'vehicles' },
+                    { code: 'TRUCKED', desc: 'Spawn Sanchez Dirt Bike', cat: 'vehicles' },
+                    { code: 'SHOTGUN', desc: 'Spawn Buzzard Attack Helicopter', cat: 'vehicles' },
+                    { code: 'VALKYRIE', desc: 'Spawn Valkyrie Helicopter', cat: 'vehicles' },
+                    { code: 'RAPIDGT', desc: 'Spawn Rapid GT Sports Car', cat: 'vehicles' },
+                    { code: 'DUSTER', desc: 'Spawn Duster Crop Duster', cat: 'vehicles' },
+                    { code: 'STUNT', desc: 'Spawn Stunt Plane', cat: 'vehicles' },
+                    { code: 'BARNSTORM', desc: 'Spawn Mallard Stunt Plane', cat: 'vehicles' },
+                    { code: 'CELLPHONE', desc: 'Spawn Cellphone Helicopter (CEO)', cat: 'vehicles' },
+                    { code: 'LIQUOR', desc: 'Spawn Liquor Ace (Van)', cat: 'vehicles' },
+                    { code: 'VINEWOOD', desc: 'Spawn Stretch Limo', cat: 'vehicles' },
+                    { code: 'JRTALENT', desc: 'Spawn Luxor Deluxe Plane', cat: 'vehicles' },
+                    { code: 'HIGWAY', desc: 'Spawn NRG 900 Motorcycle', cat: 'vehicles' },
+                    { code: 'TURBODOWN', desc: 'Spawn Duke O\'Death', cat: 'vehicles' },
+                    { code: 'ASSASSINATE', desc: 'Spawn Dodo Seaplane', cat: 'vehicles' },
+                    { code: 'SNOWDAY', desc: 'Spawn Snow Cars (Slippery Roads)', cat: 'world' },
+                    { code: 'CATCHUP', desc: 'Slippery Cars (Catch-up Mode)', cat: 'world' },
+                    { code: 'ROCKET', desc: 'Spawn PCJ-600 with Rockets', cat: 'vehicles' },
+                    { code: 'FIGHTER', desc: 'Spawn P-45 Havoc Fighter Jet', cat: 'vehicles' },
+                ]
+            },
+        ];
+
+        const categories = [
+            { id: 'all', label: 'All', icon: 'fa-layer-group' },
+            { id: 'weapons', label: 'Weapons', icon: 'fa-gun' },
+            { id: 'health', label: 'Health & Cash', icon: 'fa-heart-pulse' },
+            { id: 'vehicles', label: 'Vehicles', icon: 'fa-car' },
+            { id: 'wanted', label: 'Wanted Level', icon: 'fa-star' },
+            { id: 'weather', label: 'Weather', icon: 'fa-cloud-sun' },
+            { id: 'player', label: 'Player', icon: 'fa-user' },
+            { id: 'world', label: 'World', icon: 'fa-globe' },
+            { id: 'misc', label: 'Misc', icon: 'fa-wand-magic-sparkles' },
+        ];
+
+        let currentGame = 0;
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        const gameTabsEl = document.getElementById('gameTabs');
+        const filterChipsEl = document.getElementById('filterChips');
+        const cheatGridEl = document.getElementById('cheatGrid');
+        const emptyStateEl = document.getElementById('emptyState');
+        const resultCountEl = document.getElementById('resultCount');
+        const searchInputEl = document.getElementById('searchInput');
+        const gameInfoPanelEl = document.getElementById('gameInfoPanel');
+        const toastEl = document.getElementById('toast');
+        const toastMsgEl = document.getElementById('toastMsg');
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        const totalCheatsStatEl = document.getElementById('totalCheatsStat');
+
+        const totalCheats = games.reduce((sum, g) => sum + g.cheats.length, 0);
+        totalCheatsStatEl.setAttribute('data-target', totalCheats);
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDuration = (8 + Math.random() * 15) + 's';
+                p.style.animationDelay = (Math.random() * 10) + 's';
+                p.style.width = (1 + Math.random() * 2) + 'px';
+                p.style.height = p.style.width;
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+
+        function animateCounters() {
+            document.querySelectorAll('.count-up').forEach(el => {
+                const target = parseInt(el.dataset.target);
+                if (isNaN(target)) return;
+                let current = 0;
+                const step = Math.max(1, Math.floor(target / 40));
+                const interval = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(interval);
+                    }
+                    el.textContent = current;
+                }, 30);
+            });
+        }
+
+        function renderGameTabs() {
+            gameTabsEl.innerHTML = '';
+            games.forEach((game, idx) => {
+                const tab = document.createElement('button');
+                tab.className = 'game-tab' + (idx === currentGame ? ' active' : '');
+                tab.setAttribute('role', 'tab');
+                tab.setAttribute('aria-selected', idx === currentGame);
+                tab.innerHTML = `${game.name}<span class="year">${game.year}</span>`;
+                tab.addEventListener('click', () => {
+                    currentGame = idx;
+                    currentCategory = 'all';
+                    searchInputEl.value = '';
+                    searchQuery = '';
+                    renderGameTabs();
+                    renderFilterChips();
+                    renderGameInfo();
+                    renderCheats();
+                });
+                gameTabsEl.appendChild(tab);
+            });
+        }
+
+        function renderFilterChips() {
+            filterChipsEl.innerHTML = '';
+            categories.forEach(cat => {
+                const chip = document.createElement('button');
+                chip.className = 'filter-chip' + (cat.id === currentCategory ? ' active' : '');
+                chip.innerHTML = `<i class="fas ${cat.icon}" style="font-size:0.7rem;"></i> ${cat.label}`;
+                chip.addEventListener('click', () => {
+                    currentCategory = cat.id;
+                    renderFilterChips();
+                    renderCheats();
+                });
+                filterChipsEl.appendChild(chip);
+            });
+        }
+
+        function renderGameInfo() {
+            const game = games[currentGame];
+            const cheatCount = game.cheats.length;
+            gameInfoPanelEl.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <div class="game-info-title">${game.name}</div>
+                        <div class="text-white/40 text-sm mt-1">${game.platform}</div>
+                    </div>
+                    <div class="flex items-center gap-4 flex-wrap">
+                        <div class="input-method">
+                            <i class="fas ${game.inputIcon}"></i>
+                            <span>${game.inputMethod}</span>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-white/40 text-xs uppercase tracking-wider">Cheats</div>
+                            <div class="font-bold text-white text-lg" style="font-family:'Orbitron',sans-serif;">${cheatCount}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getCatClass(cat) { return 'cat-' + cat; }
+
+        function getCatLabel(cat) {
+            const found = categories.find(c => c.id === cat);
+            return found ? found.label : cat;
+        }
+
+        function getCatIcon(cat) {
+            const found = categories.find(c => c.id === cat);
+            return found ? found.icon : 'fa-circle';
+        }
+
+        function renderCheats() {
+            const game = games[currentGame];
+            let filtered = game.cheats;
+
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(c => c.cat === currentCategory);
+            }
+
+            if (searchQuery.trim()) {
+                const q = searchQuery.toLowerCase().trim();
+                filtered = filtered.filter(c =>
+                    c.code.toLowerCase().includes(q) ||
+                    c.desc.toLowerCase().includes(q)
+                );
+            }
+
+            resultCountEl.textContent = `Showing ${filtered.length} of ${game.cheats.length} cheats`;
+
+            if (filtered.length === 0) {
+                cheatGridEl.innerHTML = '';
+                emptyStateEl.style.display = 'block';
+                return;
+            }
+            emptyStateEl.style.display = 'none';
+
+            cheatGridEl.innerHTML = filtered.map((cheat, i) => `
+                <div class="cheat-card" style="transition-delay: ${Math.min(i * 30, 300)}ms;">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="card-category ${getCatClass(cheat.cat)}">
+                            <i class="fas ${getCatIcon(cheat.cat)}" style="font-size:0.6rem;"></i>
+                            ${getCatLabel(cheat.cat)}
+                        </span>
+                        <button class="copy-btn" onclick="copyCode(this, '${cheat.code.replace(/'/g, "\\'")}')">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <div class="cheat-code" title="Click to copy">${cheat.code}</div>
+                    <div class="cheat-desc">${cheat.desc}</div>
+                </div>
+            `).join('');
+
+            requestAnimationFrame(() => {
+                document.querySelectorAll('.cheat-card').forEach((card, i) => {
+                    setTimeout(() => card.classList.add('visible'), i * 30);
+                });
+            });
+
+            document.querySelectorAll('.cheat-code').forEach((el, i) => {
+                el.style.cursor = 'pointer';
+                el.addEventListener('click', () => {
+                    const btn = el.closest('.cheat-card').querySelector('.copy-btn');
+                    copyCode(btn, filtered[i].code);
+                });
+            });
+        }
+
+        let toastTimer = null;
+        function copyCode(btnEl, code) {
+            navigator.clipboard.writeText(code).then(() => {
+                btnEl.classList.add('copied');
+                btnEl.innerHTML = '<i class="fas fa-check"></i> Copied';
+                setTimeout(() => {
+                    btnEl.classList.remove('copied');
+                    btnEl.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                }, 1500);
+                showToast('Copied: ' + (code.length > 30 ? code.substring(0, 30) + '...' : code));
+            }).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = code;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('Copied!');
+            });
+        }
+
+        function showToast(msg) {
+            toastMsgEl.textContent = msg;
+            toastEl.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove('show');
+            }, 2200);
+        }
+
+        searchInputEl.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderCheats();
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey && e.key === 'k') || (e.key === '/' && document.activeElement !== searchInputEl)) {
+                e.preventDefault();
+                searchInputEl.focus();
+            }
+            if (document.activeElement !== searchInputEl) {
+                if (e.key === 'ArrowLeft' && currentGame > 0) {
+                    currentGame--;
+                    currentCategory = 'all';
+                    searchInputEl.value = '';
+                    searchQuery = '';
+                    renderGameTabs();
+                    renderFilterChips();
+                    renderGameInfo();
+                    renderCheats();
+                    scrollToTabs();
+                } else if (e.key === 'ArrowRight' && currentGame < games.length - 1) {
+                    currentGame++;
+                    currentCategory = 'all';
+                    searchInputEl.value = '';
+                    searchQuery = '';
+                    renderGameTabs();
+                    renderFilterChips();
+                    renderGameInfo();
+                    renderCheats();
+                    scrollToTabs();
+                }
+            }
+        });
+
+        function scrollToTabs() {
+            const activeTab = gameTabsEl.querySelector('.active');
+            if (activeTab) {
+                activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+        }
+
+        renderGameTabs();
+        renderFilterChips();
+        renderGameInfo();
+        renderCheats();
+        animateCounters(); 
+    </script>
+</body>
+</html> 
